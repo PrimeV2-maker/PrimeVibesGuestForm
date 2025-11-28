@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guest Information Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f6f6f6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+        }
+        label {
+            font-weight: 600;
+            display: block;
+            margin-top: 15px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin-top: 5px;
+        }
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background: black;
+            color: white;
+            border: none;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        button:hover {
+            opacity: 0.85;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Guest Information</h2>
+
+        <form>
+            <label>Full Name</label>
+            <input type="text" name="fullName" required />
+
+            <label>Phone Number</label>
+            <input type="tel" name="phone" required />
+
+            <label>Email Address</label>
+            <input type="email" name="email" required />
+
+            <label>Check-In Date</label>
+            <input type="date" name="checkIn" required />
+
+            <label>Check-Out Date</label>
+            <input type="date" name="checkOut" required />
+
+            <label>Home Address</label>
+            <textarea name="address" rows="3" required></textarea>
+
+            <label>Upload Driver's License</label>
+            <input type="file" name="license" accept="image/*,.pdf" required />
+
+            <label>Signature (type full name)</label>
+            <input type="text" name="signature" required />
+
+            <label>Preview Driver's License</label>
+            <img id="licensePreview" style="width:100%; margin-top:10px; display:none; border-radius:8px;" />
+
+            <script>
+                const fileInput = document.querySelector('input[name="license"]');
+                const preview = document.getElementById('licensePreview');
+
+                fileInput.addEventListener('change', function(){
+                    const file = this.files[0];
+                    if(file){
+                        const reader = new FileReader();
+                        reader.addEventListener('load', function(){
+                            preview.setAttribute('src', this.result);
+                            preview.style.display = 'block';
+                        });
+                        reader.readAsDataURL(file);
+                    }
+                });
+            </script>
+
+            <button type="submit">Submit Information</button>
+        </form>
+    </div>
+</body>
+</html>
